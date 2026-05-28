@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Document Classifier</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar">
+        <div>
+          <h1>Financial Document Classifier</h1>
+          <p>Upload images, PDFs, TIFFs, or ZIP batches for RVL-CDIP classification and finance review routing.</p>
+        </div>
+        <div class="model-chip" id="modelChip">Model loading on first inference</div>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-panel">
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <span class="drop-title">Drop files here</span>
+            <span class="drop-subtitle">PNG, JPG, TIFF, BMP, WEBP, PDF, or ZIP</span>
+          </label>
+          <div class="actions">
+            <input id="fileInput" type="file" multiple accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,.pdf,.zip" />
+            <button id="classifyBtn" type="button">Classify</button>
+            <button id="clearBtn" type="button" class="secondary">Clear</button>
+            <button id="downloadBtn" type="button" class="secondary" disabled>Download CSV</button>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+
+        <aside class="summary-panel">
+          <h2>Batch Summary</h2>
+          <dl id="summaryGrid" class="summary-grid">
+            <div><dt>Files</dt><dd>0</dd></div>
+            <div><dt>Pages</dt><dd>0</dd></div>
+            <div><dt>Review</dt><dd>0</dd></div>
+            <div><dt>Errors</dt><dd>0</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="status" class="status" aria-live="polite"></section>
+
+      <section class="results-grid">
+        <div>
+          <div class="section-heading">
+            <h2>Files</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Pages</th>
+                  <th>Top Label</th>
+                  <th>Finance Status</th>
+                  <th>Review</th>
+                </tr>
+              </thead>
+              <tbody id="fileResults"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <h2>Review Queue</h2>
+          </div>
+          <div id="reviewQueue" class="review-list"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>Page Predictions</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Page</th>
+                <th>Prediction</th>
+                <th>Confidence</th>
+                <th>Top 5</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="pageResults"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

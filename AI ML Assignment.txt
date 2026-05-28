@@ -1,0 +1,5 @@
+Develop a transformer-based document classification system for financial and business documents using the RVL-CDIP dataset. The goal is to build a model that can accurately classify document images into their respective categories, with particular attention to financial document types such as invoices, receipts, tax forms, and financial reports.
+ 
+Use the dataset from [aharley/rvl_cdip](https://huggingface.co/datasets/aharley/rvl_cdip)
+ 
+You have all the documentation regarding the dataset and labels at the above link.
